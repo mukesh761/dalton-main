@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 import { Sparkles, ArrowRight, Sun, Moon } from "lucide-react";
 import { authService } from "@/services/auth.service.js";
 import { useAuth } from "@/context/AuthContext.jsx";
-import { useGoogleLogin } from '@react-oauth/google';
+//import { useGoogleLogin } from '@react-oauth/google';
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -17,19 +17,19 @@ export function LoginPage() {
     resolver: zodResolver(loginSchema),
   });
 
-  const googleLoginFlow = useGoogleLogin({
-    flow: 'auth-code',
-    onSuccess: async (codeResponse) => {
-      try {
-        const user = await authService.googleLogin({ code: codeResponse.code });
-        login(user);
-        navigate(user?.isAdmin ? "/admin" : "/dashboard");
-      } catch (error) {
-        setError("email", { message: "Google SSO failed." });
-      }
-    },
-    onError: errorResponse => console.log(errorResponse),
-  });
+  // const googleLoginFlow = useGoogleLogin({
+  //   flow: 'auth-code',
+  //   onSuccess: async (codeResponse) => {
+  //     try {
+  //       const user = await authService.googleLogin({ code: codeResponse.code });
+  //       login(user);
+  //       navigate(user?.isAdmin ? "/admin" : "/dashboard");
+  //     } catch (error) {
+  //       setError("email", { message: "Google SSO failed." });
+  //     }
+  //   },
+  //   onError: errorResponse => console.log(errorResponse),
+  // });
 
   const [isDarkMode, setIsDarkMode] = useState(() => {
     const saved = localStorage.getItem("theme");
@@ -138,7 +138,7 @@ export function LoginPage() {
 
                <button 
                   type="button"
-                  onClick={() => googleLoginFlow()}
+                  disabled={true} // Temporarily disabled until Google SSO is fully implemented
                   className="w-full h-12 bg-white dark:bg-[#1E293B] border border-gray-300 dark:border-gray-700 text-[#1E1E1E] dark:text-white rounded-xl font-bold hover:bg-gray-50 dark:hover:bg-gray-800 transition-all flex items-center justify-center gap-3 shadow-sm"
                >
                   <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
@@ -149,7 +149,7 @@ export function LoginPage() {
                       <path fill="#EA4335" d="M -14.754 43.989 C -12.984 43.989 -11.404 44.599 -10.154 45.789 L -6.734 42.369 C -8.804 40.429 -11.514 39.239 -14.754 39.239 C -19.444 39.239 -23.494 41.939 -25.464 45.859 L -21.484 48.949 C -20.534 46.109 -17.884 43.989 -14.754 43.989 Z"/>
                     </g>
                   </svg>
-                  Login with Google
+                  Login with Google (Coming Soon)
                </button>
             </form>
 
